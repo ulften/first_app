@@ -1,0 +1,14 @@
+{
+  "name": "first_app",
+  "version": "0.1.0",
+  "description": "A tiny tip calculator for practising the pull request loop",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  }
+}
