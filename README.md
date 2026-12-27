@@ -9,3 +9,4 @@ npm test
 ```
 
 Needs Node 18 or later. There is nothing to install.
+When splitting, guests pay a rounded-down amount and the host pays the rest
