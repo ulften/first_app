@@ -1,0 +1,34 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import { parseBill, parsePercent } from '../src/input.js';
+
+const NOT_NUMBERS = ['abc', '', ' ', '12abc', '12,50', '1e3', '0x10', 'NaN', 'Infinity', '9'.repeat(400)];
+
+test('bill accepts numbers above 0', () => {
+  assert.equal(parseBill('0.01'), 0.01);
+  assert.equal(parseBill('200'), 200);
+});
+
+test('bill rejects 0 and below', () => {
+  for (const text of ['0', '-0.01', '-50']) {
+    assert.throws(() => parseBill(text), /Bill must be greater than 0/, text);
+  }
+});
+
+test('tip percent accepts 0 and above', () => {
+  assert.equal(parsePercent('0'), 0);
+  assert.equal(parsePercent('12.5'), 12.5);
+});
+
+test('tip percent rejects numbers below 0', () => {
+  for (const text of ['-0.01', '-10']) {
+    assert.throws(() => parsePercent(text), /Tip percent must be 0 or more/, text);
+  }
+});
+
+test('bill and tip percent reject anything that is not a plain number', () => {
+  for (const text of NOT_NUMBERS) {
+    assert.throws(() => parseBill(text), /Bill must be a number/, text);
+    assert.throws(() => parsePercent(text), /Tip percent must be a number/, text);
+  }
+});
