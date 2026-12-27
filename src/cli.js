@@ -1,4 +1,4 @@
-import { calculateTip } from './tip.js';
+import { calculateTip, calculateTotal } from './tip.js';
 
 const [bill, percent = '15'] = process.argv.slice(2);
 
@@ -8,4 +8,6 @@ if (bill === undefined) {
 }
 
 const tip = calculateTip(Number(bill), Number(percent));
+const total = calculateTotal(Number(bill), Number(percent));
 console.log(`Tip: ${tip.toFixed(2)}`);
+console.log(`Total: ${total.toFixed(2)}`);
