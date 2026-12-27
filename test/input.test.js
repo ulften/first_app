@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkTotal, parseBill, parsePercent } from '../src/input.js';
+import { checkTotal, parseBill, parsePeople, parsePercent } from '../src/input.js';
 
 const NOT_NUMBERS = ['abc', '', ' ', '12abc', '12,50', '1e3', '0x10', 'NaN', 'Infinity', '9'.repeat(400)];
 
@@ -36,4 +36,15 @@ test('bill and tip percent reject anything that is not a plain number', () => {
 test('total must be at least 0.50', () => {
   assert.doesNotThrow(() => checkTotal(0.5));
   assert.throws(() => checkTotal(0.49), /Total is too small: 0.49/);
+});
+
+test('people accepts whole numbers from 1 to 10', () => {
+  assert.equal(parsePeople('1'), 1);
+  assert.equal(parsePeople('10'), 10);
+});
+
+test('people rejects everything else', () => {
+  for (const text of ['0', '11', '-2', '2.5', 'abc', '']) {
+    assert.throws(() => parsePeople(text), /People must be a whole number from 1 to 10/, text);
+  }
 });
