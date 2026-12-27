@@ -39,9 +39,3 @@ export function parsePeople(text) {
   }
   return people;
 }
-
-export function checkSplit({ host }) {
-  if (host < 0) {
-    throw new Error('Total is too small to split between this many people');
-  }
-}

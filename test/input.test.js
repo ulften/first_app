@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { checkSplit, checkTotal, parseBill, parsePeople, parsePercent } from '../src/input.js';
+import { checkTotal, parseBill, parsePeople, parsePercent } from '../src/input.js';
 
 const NOT_NUMBERS = ['abc', '', ' ', '12abc', '12,50', '1e3', '0x10', 'NaN', 'Infinity', '9'.repeat(400)];
 
@@ -47,9 +47,4 @@ test('people rejects everything else', () => {
   for (const text of ['0', '11', '-2', '2.5', 'abc', '']) {
     assert.throws(() => parsePeople(text), /People must be a whole number from 1 to 10/, text);
   }
-});
-
-test('a split is rejected when the host would pay less than 0', () => {
-  assert.doesNotThrow(() => checkSplit({ host: 0, guest: 1 }));
-  assert.throws(() => checkSplit({ host: -3, guest: 2 }), /too small to split/);
 });

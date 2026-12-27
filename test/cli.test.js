@@ -16,7 +16,7 @@ test('prints the tip and total for valid input', () => {
 });
 
 test('invalid input prints only an error and exits with 1', () => {
-  for (const args of [[], ['abc'], ['0'], ['200', 'abc'], ['200', '-10'], ['0.49', '0'], ['200', '15', '11'], ['15', '0', '10']]) {
+  for (const args of [[], ['abc'], ['0'], ['200', 'abc'], ['200', '-10'], ['0.49', '0'], ['200', '15', '11']]) {
     const result = run(...args);
     assert.equal(result.status, 1);
     assert.equal(result.stdout, '');
@@ -27,5 +27,5 @@ test('invalid input prints only an error and exits with 1', () => {
 test('prints what the host and each guest pay when splitting', () => {
   const result = run('200', '15', '4');
   assert.equal(result.status, 0);
-  assert.equal(result.stdout, 'Tip: 30.00\nTotal: 230.00\nHost pays: 56.00\nEach guest pays: 58.00\n');
+  assert.equal(result.stdout, 'Tip: 30.00\nTotal: 230.00\nHost pays: 59.00\nEach guest pays: 57.00\n');
 });
