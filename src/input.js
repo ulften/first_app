@@ -1,4 +1,5 @@
 const DECIMAL_NUMBER = /^-?\d*\.?\d+$/;
+const MIN_TOTAL = 0.5;
 
 function parseNumber(name, text) {
   const value = Number(text);
@@ -22,4 +23,10 @@ export function parsePercent(text) {
     throw new Error(`Tip percent must be 0 or more, got "${text}"`);
   }
   return percent;
+}
+
+export function checkTotal(total) {
+  if (total < MIN_TOTAL) {
+    throw new Error(`Total is too small: ${total.toFixed(2)}, the minimum is ${MIN_TOTAL.toFixed(2)}`);
+  }
 }

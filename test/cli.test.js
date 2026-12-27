@@ -15,11 +15,10 @@ test('prints the tip and total for valid input', () => {
   assert.equal(result.stdout, 'Tip: 0.00\nTotal: 200.00\n');
 });
 
-test('invalid input prints only an error and exits with -1', () => {
-  for (const args of [[], ['abc'], ['0'], ['200', 'abc'], ['200', '-10']]) {
+test('invalid input prints only an error and exits with 1', () => {
+  for (const args of [[], ['abc'], ['0'], ['200', 'abc'], ['200', '-10'], ['0.49', '0']]) {
     const result = run(...args);
-    // The operating system reports exit code -1 as 255.
-    assert.equal(result.status, 255);
+    assert.equal(result.status, 1);
     assert.equal(result.stdout, '');
     assert.match(result.stderr, /^(Error|Usage): .+\n$/);
   }
