@@ -1,16 +1,25 @@
+import { checkTotal, parseBill, parsePercent } from './input.js';
 import { calculateTip, calculateTotal } from './tip.js';
 
 const [billArg, percentArg = '15'] = process.argv.slice(2);
 
-if (billArg === undefined) {
-  console.error('Usage: npm start -- <bill> [percent]');
+function exitWithError(message) {
+  console.error(message);
   process.exit(1);
 }
 
-const bill = Number(billArg);
-const percent = Number(percentArg);
+if (billArg === undefined) {
+  exitWithError('Usage: npm start -- <bill> [percent]');
+}
 
-const tip = calculateTip(bill, percent);
-const total = calculateTotal(bill, percent);
-console.log(`Tip: ${tip.toFixed(2)}`);
-console.log(`Total: ${total.toFixed(2)}`);
+try {
+  const bill = parseBill(billArg);
+  const percent = parsePercent(percentArg);
+  const tip = calculateTip(bill, percent);
+  const total = calculateTotal(bill, percent);
+  checkTotal(total);
+  console.log(`Tip: ${tip.toFixed(2)}`);
+  console.log(`Total: ${total.toFixed(2)}`);
+} catch (error) {
+  exitWithError(`Error: ${error.message}`);
+}
